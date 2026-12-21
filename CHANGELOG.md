@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Update the pinned Rust toolchain to 1.100.1.
+
 ## 0.1.2 — Unreleased
 
 - Remove the AWS ALB limit warning from CSP reports, where it may not apply.

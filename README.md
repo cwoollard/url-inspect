@@ -14,7 +14,7 @@ mise run build
 mise run run -- https://example.com --csp --headers --cert --tls
 ```
 
-`mise.toml` selects Rust 1.99.1 and provides build, formatting, lint, test, run and source-archive tasks. Run `mise tasks` to list them. `rust-toolchain.toml` selects the same toolchain for Cargo/rustup users without mise.
+`mise.toml` selects Rust 1.100.1 and provides build, formatting, lint, test, run and source-archive tasks. Run `mise tasks` to list them. `rust-toolchain.toml` selects the same toolchain for Cargo/rustup users without mise.
 
 Or use Cargo directly:
 
