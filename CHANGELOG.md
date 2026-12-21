@@ -2,7 +2,7 @@
 
 ## 0.2.0
 
-- Rename the tool from `url-inspect` to `urlinspect`: the command, package, release archives and GitHub repository. Homebrew users are moved to the new formula by `brew upgrade`; scripts that call `url-inspect` need updating.
+- Rename the tool from `url-inspect` to `urlinspect`: the command, package, release archives and GitHub repository. Homebrew users trust the renamed formula once (`brew trust --formula cwoollard/tap/urlinspect`), then `brew upgrade urlinspect` migrates the old install. Scripts that call `url-inspect` need updating.
 
 ## 0.1.3
 

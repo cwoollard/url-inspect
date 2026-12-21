@@ -115,6 +115,14 @@ urlinspect --version
 
 The formula lives in [cwoollard/homebrew-tap](https://github.com/cwoollard/homebrew-tap) and installs the release binary, so Rust is not needed. Linux ARM64 and Windows have no release binaries yet.
 
+Upgrading from `url-inspect` (0.1.x): Homebrew trusts third-party formulas by name, so trust the renamed formula once and the upgrade migrates the old install:
+
+```sh
+brew update
+brew trust --formula cwoollard/tap/urlinspect
+brew upgrade urlinspect
+```
+
 ### mise from prebuilt GitHub releases
 
 ```sh
