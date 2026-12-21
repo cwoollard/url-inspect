@@ -131,6 +131,15 @@ mise use -g github:cwoollard/urlinspect@0.2.0
 
 No custom mise plugin or registry entry is needed. See the [GitHub backend](https://mise.jdx.dev/dev-tools/backends/github.html) documentation.
 
+Switching from `url-inspect` (0.1.x): the old `github:cwoollard/url-inspect` name still resolves through GitHub's redirect, but from 0.2.0 it installs a binary called `urlinspect`, so the `url-inspect` command disappears on upgrade. Switch to the new name and remove the old entry from your config:
+
+```sh
+mise use -g github:cwoollard/urlinspect
+mise unuse -g github:cwoollard/url-inspect
+```
+
+mise's `minimum_release_age` setting hides newly published releases for a while, so a new version may not appear in `mise ls-remote` or `@latest` straight away.
+
 ### mise from Git source
 
 On platforms without a release binary, build from the tag with mise's Cargo backend. This needs Rust and a linker:
