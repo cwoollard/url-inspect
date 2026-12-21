@@ -11,7 +11,7 @@
 
 4. The draft-release workflow checks the tag against the Cargo version, tests/builds macOS ARM64, macOS Intel and Linux x86_64 musl, and produces binary archives, a source-only archive and `SHA256SUMS`.
 5. Review the workflow results and draft release. Publish it through GitHub when ready. It is intentionally created as a **draft**; public mise and Homebrew users cannot install draft assets.
-6. Update the Homebrew formula in [cwoollard/homebrew-tap](https://github.com/cwoollard/homebrew-tap) (`Formula/url-inspect.rb`): set `version` and the three release URLs to the new tag, and copy each archive's checksum from the release's `SHA256SUMS`. Check it with `brew style Formula/url-inspect.rb`, commit and push. Users then get it with `brew upgrade url-inspect`.
+6. Update the Homebrew formula in [cwoollard/homebrew-tap](https://github.com/cwoollard/homebrew-tap) (`Formula/url-inspect.rb`): change the version in the three release URLs to the new tag, and copy each archive's checksum from the release's `SHA256SUMS`. Check it with `brew style Formula/url-inspect.rb`, commit and push. Users then get it with `brew upgrade url-inspect`.
 
 The initial workflow does not produce Windows or Linux ARM64 release assets. CI still checks Windows source builds. Additional release targets can be added once their build environments are tested.
 
