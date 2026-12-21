@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Rename the tool from `url-inspect` to `urlinspect`: the command, package, release archives and GitHub repository. Homebrew users are moved to the new formula by `brew upgrade`; scripts that call `url-inspect` need updating.
+
 ## 0.1.3
 
 - Update the pinned Rust toolchain to 1.100.1.

@@ -51,13 +51,13 @@ jobs:
       - name: Package binary
         run: |
           mkdir -p dist
-          cp "target/$TARGET/release/url-inspect" dist/url-inspect
+          cp "target/$TARGET/release/urlinspect" dist/urlinspect
           cp README.md LICENSE dist/
-          tar -czf "url-inspect-$RELEASE_TAG-$TARGET.tar.gz" -C dist url-inspect README.md LICENSE
+          tar -czf "urlinspect-$RELEASE_TAG-$TARGET.tar.gz" -C dist urlinspect README.md LICENSE
       - uses: actions/upload-artifact@v7
         with:
           name: binary-${{ matrix.target }}
-          path: url-inspect-*.tar.gz
+          path: urlinspect-*.tar.gz
           if-no-files-found: error
   draft:
     needs: build
@@ -82,8 +82,8 @@ jobs:
         run: python3 scripts/source_archive.py
       - name: Create checksums
         working-directory: dist
-        run: sha256sum url-inspect-*.tar.gz > SHA256SUMS
+        run: sha256sum urlinspect-*.tar.gz > SHA256SUMS
       - name: Create draft release for review
         shell: bash
         run: |
-          gh release create "$RELEASE_TAG" dist/*.tar.gz dist/SHA256SUMS --verify-tag --draft --generate-notes --title "url-inspect $RELEASE_TAG"
+          gh release create "$RELEASE_TAG" dist/*.tar.gz dist/SHA256SUMS --verify-tag --draft --generate-notes --title "urlinspect $RELEASE_TAG"

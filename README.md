@@ -1,4 +1,6 @@
-# url-inspect
+# urlinspect
+
+Formerly `url-inspect`; renamed to `urlinspect` in 0.2.0.
 
 A standalone Rust CLI for inspecting HTTP response headers, Content Security Policies, certificates and negotiated TLS details. Works on private/VPN sites from a machine that can reach them. No Node.js, browser driver or external scanning service is required at runtime.
 
@@ -23,7 +25,7 @@ cargo build --release --locked
 cargo install --path . --locked
 ```
 
-The executable is `target/release/url-inspect`; `cargo install` places it in your Cargo bin directory. See [RELEASING.md](RELEASING.md) for releases and Homebrew/mise distribution, and [CONTRIBUTING.md](CONTRIBUTING.md) for development.
+The executable is `target/release/urlinspect`; `cargo install` places it in your Cargo bin directory. See [RELEASING.md](RELEASING.md) for releases and Homebrew/mise distribution, and [CONTRIBUTING.md](CONTRIBUTING.md) for development.
 
 ## Usage
 
@@ -33,42 +35,42 @@ Text output uses colour on terminals automatically, respecting `NO_COLOR`. Use `
 
 ```sh
 # HTTPS is assumed when the scheme is omitted
-url-inspect example.com --csp
+urlinspect example.com --csp
 
 # All response headers, including repeated Set-Cookie fields
-url-inspect https://example.com --headers
+urlinspect https://example.com --headers
 
 # Negotiated TLS cipher/version, ALPN and key-exchange group
-url-inspect https://example.com --tls
+urlinspect https://example.com --tls
 
 # Combined inspection
-url-inspect https://example.com --csp --headers --cert --tls
+urlinspect https://example.com --csp --headers --cert --tls
 
 # Certificate subject, issuer, SANs, validity dates and SHA-256 fingerprint
-url-inspect https://example.com --cert
+urlinspect https://example.com --cert
 
 # Include the leaf certificate in PEM form
-url-inspect https://example.com --cert-pem
+urlinspect https://example.com --cert-pem
 
 # Machine-readable report, including raw policy strings and byte counts
-url-inspect https://example.com --csp --cert --json
+urlinspect https://example.com --csp --cert --json
 
 # Private CA bundle, added to the system trust store
-url-inspect https://example.local --csp --cacert company-ca.pem
+urlinspect https://example.local --csp --cacert company-ca.pem
 
 # Authenticated request; headers can be repeated
-url-inspect https://example.local --csp -H 'Authorization: Bearer YOUR_TOKEN'
+urlinspect https://example.local --csp -H 'Authorization: Bearer YOUR_TOKEN'
 
 # Inspect the initial response only; skip HTML scanning
-url-inspect http://example.local --csp --no-follow --headers-only
+urlinspect http://example.local --csp --no-follow --headers-only
 
 # Exit 2 if the final page has no enforced CSP (report-only is insufficient)
-url-inspect https://example.local --require-csp
+urlinspect https://example.local --require-csp
 
 # Diagnose an invalid/untrusted certificate; output explicitly marks this
-url-inspect https://example.local --cert --insecure
+urlinspect https://example.local --cert --insecure
 
-url-inspect --help
+urlinspect --help
 ```
 
 Prefer `--cacert` to `--insecure` for internal PKI. System CA roots and environment proxies (`HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY`) are supported. `--no-proxy` bypasses proxy settings. With a TLS-inspecting corporate proxy, the displayed certificate is the certificate presented by that proxy.
@@ -102,13 +104,13 @@ The direct TLS probe uses system trust roots, `--cacert` and `--insecure`, but d
 
 ## Homebrew and mise distribution
 
-Prebuilt binaries for macOS (Apple Silicon and Intel) and Linux x86_64 are attached to each [GitHub release](https://github.com/cwoollard/url-inspect/releases).
+Prebuilt binaries for macOS (Apple Silicon and Intel) and Linux x86_64 are attached to each [GitHub release](https://github.com/cwoollard/urlinspect/releases).
 
 ### Homebrew
 
 ```sh
-brew install cwoollard/tap/url-inspect
-url-inspect --version
+brew install cwoollard/tap/urlinspect
+urlinspect --version
 ```
 
 The formula lives in [cwoollard/homebrew-tap](https://github.com/cwoollard/homebrew-tap) and installs the release binary, so Rust is not needed. Linux ARM64 and Windows have no release binaries yet.
@@ -116,7 +118,7 @@ The formula lives in [cwoollard/homebrew-tap](https://github.com/cwoollard/homeb
 ### mise from prebuilt GitHub releases
 
 ```sh
-mise use -g github:cwoollard/url-inspect@0.1.3
+mise use -g github:cwoollard/urlinspect@0.2.0
 ```
 
 No custom mise plugin or registry entry is needed. See the [GitHub backend](https://mise.jdx.dev/dev-tools/backends/github.html) documentation.
@@ -127,7 +129,7 @@ On platforms without a release binary, build from the tag with mise's Cargo back
 
 ```sh
 mise use -g rust@stable
-mise use -g 'cargo:https://github.com/cwoollard/url-inspect@tag:v0.1.3'
+mise use -g 'cargo:https://github.com/cwoollard/urlinspect@tag:v0.2.0'
 ```
 
 A tag selects a version; use a commit revision for an immutable pin. See the [Cargo backend](https://mise.jdx.dev/dev-tools/backends/cargo.html) documentation.
@@ -138,7 +140,7 @@ From a checkout:
 
 ```sh
 mise exec -- cargo install --path . --locked
-url-inspect --version
+urlinspect --version
 ```
 
 ## Development

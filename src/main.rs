@@ -29,7 +29,7 @@ mod tls_probe;
 #[command(
     version,
     about,
-    after_help = "Examples:\n  url-inspect https://example.com --csp\n  url-inspect https://example.com --headers --tls\n  url-inspect https://example.com --cert\n  url-inspect https://example.com --csp --cert --json\n  url-inspect https://example.local --csp --cacert company-ca.pem\n\nWithout an inspection switch, displays help without making a request.\nInspects HTTP responses; does not execute JavaScript or generate a policy."
+    after_help = "Examples:\n  urlinspect https://example.com --csp\n  urlinspect https://example.com --headers --tls\n  urlinspect https://example.com --cert\n  urlinspect https://example.com --csp --cert --json\n  urlinspect https://example.local --csp --cacert company-ca.pem\n\nWithout an inspection switch, displays help without making a request.\nInspects HTTP responses; does not execute JavaScript or generate a policy."
 )]
 struct Args {
     /// URL to inspect (defaults to HTTPS when no scheme is supplied)
@@ -354,7 +354,7 @@ fn inspect(args: &Args) -> Result<Report> {
         .redirect(Policy::none())
         .timeout(Duration::from_secs(args.timeout))
         .connect_timeout(Duration::from_secs(args.timeout.min(10)))
-        .user_agent(concat!("url-inspect/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("urlinspect/", env!("CARGO_PKG_VERSION")))
         .tls_info(true)
         .danger_accept_invalid_certs(args.insecure);
     // Automatic decompression removes Content-Encoding and Content-Length.
@@ -853,16 +853,15 @@ mod tests {
     #[test]
     fn request_header_validation_rejects_injection_and_host_override() {
         let args = Args::try_parse_from([
-            "url-inspect",
+            "urlinspect",
             "example.com",
             "-H",
             "X-Test: x\r\nInjected: true",
         ])
         .unwrap();
         assert!(request_headers(&args).is_err());
-        let args =
-            Args::try_parse_from(["url-inspect", "example.com", "-H", "Host: example.local"])
-                .unwrap();
+        let args = Args::try_parse_from(["urlinspect", "example.com", "-H", "Host: example.local"])
+            .unwrap();
         assert!(request_headers(&args).is_err());
     }
 }

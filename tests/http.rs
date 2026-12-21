@@ -39,7 +39,7 @@ fn response(status: &str, headers: &str, body: &str) -> String {
 }
 
 fn run(url: &str, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_url-inspect"))
+    Command::new(env!("CARGO_BIN_EXE_urlinspect"))
         .args([url, "--csp", "--json", "--no-proxy", "--timeout", "3"])
         .args(args)
         .output()
@@ -147,7 +147,7 @@ fn error_page_headers_are_reported_with_a_warning() {
 #[test]
 fn no_arguments_or_url_alone_displays_help_without_network() {
     for args in [vec![], vec!["http://127.0.0.1:1"]] {
-        let output = Command::new(env!("CARGO_BIN_EXE_url-inspect"))
+        let output = Command::new(env!("CARGO_BIN_EXE_urlinspect"))
             .args(args)
             .output()
             .unwrap();
@@ -156,7 +156,7 @@ fn no_arguments_or_url_alone_displays_help_without_network() {
         assert!(help.contains("Usage:"));
         assert!(help.contains("--csp"));
     }
-    let output = Command::new(env!("CARGO_BIN_EXE_url-inspect"))
+    let output = Command::new(env!("CARGO_BIN_EXE_urlinspect"))
         .arg("--csp")
         .output()
         .unwrap();
@@ -170,7 +170,7 @@ fn certificate_only_omits_csp_even_when_response_contains_it() {
         "Content-Security-Policy: default-src 'none'\r\n",
         "",
     )]);
-    let output = Command::new(env!("CARGO_BIN_EXE_url-inspect"))
+    let output = Command::new(env!("CARGO_BIN_EXE_urlinspect"))
         .args([&url, "--cert", "--json", "--no-proxy"])
         .output()
         .unwrap();
@@ -187,7 +187,7 @@ fn forced_colour_is_visible_in_text_but_not_json() {
         "Content-Security-Policy: default-src 'self'\r\n",
         "",
     )]);
-    let output = Command::new(env!("CARGO_BIN_EXE_url-inspect"))
+    let output = Command::new(env!("CARGO_BIN_EXE_urlinspect"))
         .args([&url, "--csp", "--no-proxy", "--color", "always"])
         .output()
         .unwrap();
@@ -209,7 +209,7 @@ fn headers_mode_preserves_repeated_headers_and_reports_http_version() {
         "Set-Cookie: first=1\r\nSet-Cookie: second=2\r\nX-Test: visible\r\n",
         "",
     )]);
-    let output = Command::new(env!("CARGO_BIN_EXE_url-inspect"))
+    let output = Command::new(env!("CARGO_BIN_EXE_urlinspect"))
         .args([&url, "--headers", "--json", "--no-proxy"])
         .output()
         .unwrap();
@@ -274,7 +274,7 @@ fn unexpected_encoded_body_does_not_hide_response_headers() {
 #[test]
 fn tls_mode_accepts_http_without_claiming_tls_negotiation() {
     let (url, handle) = server(vec![response("200 OK", "", "")]);
-    let output = Command::new(env!("CARGO_BIN_EXE_url-inspect"))
+    let output = Command::new(env!("CARGO_BIN_EXE_urlinspect"))
         .args([&url, "--tls", "--json", "--no-proxy"])
         .output()
         .unwrap();
