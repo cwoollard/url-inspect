@@ -116,7 +116,7 @@ The formula lives in [cwoollard/homebrew-tap](https://github.com/cwoollard/homeb
 ### mise from prebuilt GitHub releases
 
 ```sh
-mise use -g github:cwoollard/url-inspect@0.1.2
+mise use -g github:cwoollard/url-inspect@0.1.3
 ```
 
 No custom mise plugin or registry entry is needed. See the [GitHub backend](https://mise.jdx.dev/dev-tools/backends/github.html) documentation.
@@ -127,7 +127,7 @@ On platforms without a release binary, build from the tag with mise's Cargo back
 
 ```sh
 mise use -g rust@stable
-mise use -g 'cargo:https://github.com/cwoollard/url-inspect@tag:v0.1.2'
+mise use -g 'cargo:https://github.com/cwoollard/url-inspect@tag:v0.1.3'
 ```
 
 A tag selects a version; use a commit revision for an immutable pin. See the [Cargo backend](https://mise.jdx.dev/dev-tools/backends/cargo.html) documentation.

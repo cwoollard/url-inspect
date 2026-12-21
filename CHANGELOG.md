@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 - Update the pinned Rust toolchain to 1.100.1.
+- Document installing with Homebrew from cwoollard/homebrew-tap.
 
-## 0.1.2 — Unreleased
+## 0.1.2
 
 - Remove the AWS ALB limit warning from CSP reports, where it may not apply.
 
@@ -12,7 +13,7 @@
 
 - Update the pinned Rust toolchain to 1.99.1.
 
-## 0.1.0 — Unreleased
+## 0.1.0
 
 - Inspect enforced/report-only CSP headers and HTML CSP meta tags.
 - Show complete HTTP response headers, redirect hops, HTTP version and remote address.

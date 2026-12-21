@@ -5,8 +5,8 @@
 3. Commit and push, then push a matching version tag:
 
    ```sh
-   git tag v0.1.2
-   git push origin v0.1.2
+   git tag v0.1.3
+   git push origin v0.1.3
    ```
 
 4. The draft-release workflow checks the tag against the Cargo version, tests/builds macOS ARM64, macOS Intel and Linux x86_64 musl, and produces binary archives, a source-only archive and `SHA256SUMS`.
@@ -18,14 +18,14 @@ The initial workflow does not produce Windows or Linux ARM64 release assets. CI 
 After publishing, users with a matching platform can install the binary through mise:
 
 ```sh
-mise use -g github:cwoollard/url-inspect@0.1.2
+mise use -g github:cwoollard/url-inspect@0.1.3
 ```
 
 On platforms without a release binary, users with Rust can install from the Git tag:
 
 ```sh
 mise use -g rust@stable
-mise use -g 'cargo:https://github.com/cwoollard/url-inspect@tag:v0.1.2'
+mise use -g 'cargo:https://github.com/cwoollard/url-inspect@tag:v0.1.3'
 ```
 
 No custom mise plugin is required. A source archive alone is not an installable binary asset for mise's GitHub backend.
@@ -36,6 +36,6 @@ No custom mise plugin is required. A source archive alone is not an installable 
 mise run source-archive
 ```
 
-This creates `dist/url-inspect-v0.1.2-source.tar.gz` using Python 3. It includes project sources, tests, documentation, mise/toolchain files, packaging scripts and GitHub workflows. Build outputs, Git history, environment files and machine-specific mise settings are excluded. The archive has a single `url-inspect/` top-level directory.
+This creates `dist/url-inspect-v0.1.3-source.tar.gz` using Python 3. It includes project sources, tests, documentation, mise/toolchain files, packaging scripts and GitHub workflows. Build outputs, Git history, environment files and machine-specific mise settings are excluded. The archive has a single `url-inspect/` top-level directory.
 
 If your organisation restricts GitHub Actions, allow the official checkout, upload-artifact and download-artifact actions used in these workflows. The release workflow needs permission to create a draft release.
