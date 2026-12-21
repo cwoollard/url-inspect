@@ -23,7 +23,7 @@ cargo build --release --locked
 cargo install --path . --locked
 ```
 
-The executable is `target/release/url-inspect`; `cargo install` places it in your Cargo bin directory. This directory is ready to use as its own repository. See [RELEASING.md](RELEASING.md) for GitHub setup, draft releases and mise distribution, and [CONTRIBUTING.md](CONTRIBUTING.md) for development.
+The executable is `target/release/url-inspect`; `cargo install` places it in your Cargo bin directory. See [RELEASING.md](RELEASING.md) for releases and Homebrew/mise distribution, and [CONTRIBUTING.md](CONTRIBUTING.md) for development.
 
 ## Usage
 
@@ -102,60 +102,44 @@ The direct TLS probe uses system trust roots, `--cacert` and `--insecure`, but d
 
 ## Homebrew and mise distribution
 
-The utility is not published. This directory is a standalone Cargo package; place its contents at the root of a separate repository named `url-inspect` before release. Replace `OWNER` below with your GitHub account or organisation.
+Prebuilt binaries for macOS (Apple Silicon and Intel) and Linux x86_64 are attached to each [GitHub release](https://github.com/cwoollard/url-inspect/releases).
 
-### Immediate local installation
+### Homebrew
 
-From the standalone project root:
+```sh
+brew install cwoollard/tap/url-inspect
+url-inspect --version
+```
+
+The formula lives in [cwoollard/homebrew-tap](https://github.com/cwoollard/homebrew-tap) and installs the release binary, so Rust is not needed. Linux ARM64 and Windows have no release binaries yet.
+
+### mise from prebuilt GitHub releases
+
+```sh
+mise use -g github:cwoollard/url-inspect@0.1.2
+```
+
+No custom mise plugin or registry entry is needed. See the [GitHub backend](https://mise.jdx.dev/dev-tools/backends/github.html) documentation.
+
+### mise from Git source
+
+On platforms without a release binary, build from the tag with mise's Cargo backend. This needs Rust and a linker:
+
+```sh
+mise use -g rust@stable
+mise use -g 'cargo:https://github.com/cwoollard/url-inspect@tag:v0.1.2'
+```
+
+A tag selects a version; use a commit revision for an immutable pin. See the [Cargo backend](https://mise.jdx.dev/dev-tools/backends/cargo.html) documentation.
+
+### Local installation
+
+From a checkout:
 
 ```sh
 mise exec -- cargo install --path . --locked
 url-inspect --version
 ```
-
-This uses mise to select Rust and installs the executable through Cargo. It is not yet a mise-managed distribution of the utility itself.
-
-### Install through mise from Git (no crates.io publishing required)
-
-Push the standalone repository and create/push a `v0.1.2` tag. Users can then build it from Git using mise's Cargo backend:
-
-```sh
-mise use -g rust@stable
-mise use -g 'cargo:https://github.com/OWNER/url-inspect@tag:v0.1.2'
-url-inspect --version
-```
-
-This requires Rust and a linker on the installing machine. For private repositories, users also need Git access through their normal credentials or SSH configuration. Do not put credentials in the URL. A tag selects a version; use a commit revision for an immutable pin.
-
-### Install through mise from prebuilt GitHub releases
-
-For users who should not need Rust installed, publish a GitHub Release with platform-specific archives containing the executable. For example:
-
-```text
-url-inspect-v0.1.2-aarch64-apple-darwin.tar.gz
-url-inspect-v0.1.2-x86_64-apple-darwin.tar.gz
-url-inspect-v0.1.2-x86_64-unknown-linux-musl.tar.gz
-```
-
-Each archive should contain `url-inspect` with its executable bit set. The draft-release workflow builds/tests these three targets and attaches checksums. Only the current Mac build has been verified locally; hosted builds run after the project is pushed to GitHub. The separate CI workflow also tests Windows source builds.
-
-Users can then run:
-
-```sh
-mise use -g github:OWNER/url-inspect@0.1.2
-```
-
-A release tag alone is insufficient for this route: mise needs compatible binary assets attached to the release. No custom mise plugin or central registry entry is required when using the explicit backend name. See the official [Cargo backend](https://mise.jdx.dev/dev-tools/backends/cargo.html) and [GitHub backend](https://mise.jdx.dev/dev-tools/backends/github.html) documentation.
-
-### Optional crates.io and Homebrew distribution
-
-If you later publish the crate under this exact name (check name availability first):
-
-```sh
-mise use -g cargo:url-inspect@0.1.2
-```
-
-For an initial Homebrew tap, use `packaging/url-inspect.rb.example`. Replace the repository URL and release checksum, then commit it as `Formula/url-inspect.rb` in a tap repository. It builds from source with Cargo; prebuilt binaries can be added later.
 
 ## Development
 

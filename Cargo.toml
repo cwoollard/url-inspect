@@ -4,6 +4,7 @@ version = "0.1.2"
 edition = "2024"
 description = "Inspect HTTP headers, Content Security Policies and TLS certificates"
 license = "MIT"
+repository = "https://github.com/cwoollard/url-inspect"
 readme = "README.md"
 keywords = ["csp", "security", "http", "tls", "cli"]
 categories = ["command-line-utilities", "web-programming::http-client"]
